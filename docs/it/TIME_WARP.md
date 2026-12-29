@@ -44,7 +44,7 @@ Con la sua molla un movimento si ferma alla fine della riserva, nello stesso ist
 
 ## Precisione
 
-Misurata da `tests/time-warp.test.ts` con passi di un quarto di giorno, sui sette calibri: le sfere sbagliano al massimo di 0,12 microsecondi dopo 10 anni e di 1 microsecondo dopo 100. Sono arrotondamenti dei numeri, non l’errore di un orologio reale: la marcia è quella del modello.
+Misurata da `tests/time-warp.test.ts` con passi di un quarto di giorno, sui otto calibri: le sfere sbagliano al massimo di 0,12 microsecondi dopo 10 anni e di 1 microsecondo dopo 100. Sono arrotondamenti dei numeri, non l’errore di un orologio reale: la marcia è quella del modello.
 
 Nel cronografo del 7750 il momento in cui un contatore parte o si ferma non dipende dai fotogrammi oltre 60×. Fino a 60× le leve si muovono in passi di 2 ms, che contengono meno di un’alternanza: il tempo misurato può cambiare di meno di un ottavo di secondo con la frequenza dei fotogrammi.
 

@@ -44,7 +44,7 @@ With its spring a movement stops at the end of its reserve, at the same moment w
 
 ## Precision
 
-Measured by `tests/time-warp.test.ts` with quarters of a day, on the seven calibres: the hands are off by at most 0.12 microseconds after 10 years and 1 microsecond after 100. These are rounding errors of the numbers, not of a real watch: the rate is that of the model.
+Measured by `tests/time-warp.test.ts` with quarters of a day, on the eight calibres: the hands are off by at most 0.12 microseconds after 10 years and 1 microsecond after 100. These are rounding errors of the numbers, not of a real watch: the rate is that of the model.
 
 In the chronograph of the 7750 the moment at which a counter starts or stops does not depend on the frames above 60×. Up to 60× the levers move in slices of 2 ms, which hold less than one vibration: the elapsed time can change by less than an eighth of a second with the frame rate.
 

@@ -25,7 +25,7 @@ The site opens on a page with the eight calibres, in English (default) and Itali
 | **Miyota 9075** | Automatic flyer GMT with date | `calibres/9075/` | Version 2.3.0 |
 | **Breguet 569** | Hand-wound tourbillon with fusee and chain | `calibres/569/` | Version 2.3.0 |
 | **IWC 79261** | Automatic chronograph with perpetual calendar | `calibres/79261/` | Version 2.5.0 |
-| **Omega 8800** | Automatic with Co-Axial escapement and date | `calibres/8800/` | Next version |
+| **Omega 8800** | Automatic with Co-Axial escapement and date | `calibres/8800/` | Version 2.6.0 |
 
 The [escapement lab](docs/ESCAPEMENT_LAB.md), at `escapements/`, puts a Swiss lever and the Co-Axial side by side.
 

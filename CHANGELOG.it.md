@@ -4,7 +4,7 @@
 
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e le versioni seguono il [versionamento semantico](https://semver.org/lang/it/).
 
-## [Non pubblicato]
+## [2.6.0] - 2026-12-29
 
 ### Aggiunto
 
@@ -173,6 +173,8 @@ Prima versione pubblica, con il calibro TMI NH35A.
 - Test cinematici, geometrici e strutturali.
 - Documentazione in inglese e italiano.
 
+[2.6.0]: https://github.com/anSofts/horologium/releases/tag/v2.6.0
+[2.5.0]: https://github.com/anSofts/horologium/releases/tag/v2.5.0
 [2.4.0]: https://github.com/anSofts/horologium/releases/tag/v2.4.0
 [2.3.0]: https://github.com/anSofts/horologium/releases/tag/v2.3.0
 [2.2.2]: https://github.com/anSofts/horologium/releases/tag/v2.2.2

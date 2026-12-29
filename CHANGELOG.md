@@ -4,7 +4,7 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.6.0] - 2026-12-29
 
 ### Added
 
@@ -173,6 +173,8 @@ First public release, with the TMI NH35A calibre.
 - Kinematic, geometric and structural tests.
 - Documentation in English and Italian.
 
+[2.6.0]: https://github.com/anSofts/horologium/releases/tag/v2.6.0
+[2.5.0]: https://github.com/anSofts/horologium/releases/tag/v2.5.0
 [2.4.0]: https://github.com/anSofts/horologium/releases/tag/v2.4.0
 [2.3.0]: https://github.com/anSofts/horologium/releases/tag/v2.3.0
 [2.2.2]: https://github.com/anSofts/horologium/releases/tag/v2.2.2
