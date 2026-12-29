@@ -14,7 +14,6 @@ import { family, impulseKind, type Kind } from './present';
 import { CONTACT_NAMES, DIFFERENCES, KIND_NAME, ORGAN_NAMES, PHASE_TEXT, TEXT } from './texts';
 import { LabClock, segments, OSCILLATION, type LabMode, type Segment } from './timeline';
 import { EscapementView } from './view';
-import '../styles/base.css';
 import './lab.css';
 
 const SPEEDS = [20, 100, 400, 1600];
