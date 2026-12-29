@@ -4,7 +4,6 @@ import type { LocalizedText } from '../data/types';
 import { langFromSearch, urlForCalibre, urlForLab, urlForLang } from '../routes';
 import type { Lang } from '../state/AppApi';
 import { h } from '../ui/dom';
-import '../styles/base.css';
 import './landing.css';
 
 /** Pictures drawn from the models by `npm run previews`: `<slug>-dial.webp` and `<slug>-movement.webp`. */

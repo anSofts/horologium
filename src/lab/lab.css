@@ -1,3 +1,5 @@
+/* In this file, so that it always comes before the rules of the page, however the build divides the styles. */
+@import '../styles/base.css';
 /* The lab: two pictures that carry the colour, everything else quiet, as on the landing page. */
 html, body { height: auto; }
 body { overflow: auto; font-size: 15px; line-height: 1.55; }

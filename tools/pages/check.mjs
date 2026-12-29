@@ -73,6 +73,13 @@ const go = (path) => send('Page.navigate', { url: SITE + path });
 const CALIBRES = [['nh35', 'nh35a', true, 2, true], ['7750', 'eta7750', true, 2, true], ['2824-2', 'eta2824', true, 2, true], ['6497-1', 'eta6497', false, 1, false], ['9075', 'miyota9075', true, 2, true], ['569', 'breguet569', false, 1, false], ['79261', 'iwc79261', true, 2, true], ['8800', 'omega8800', true, 2, true]];
 const LANDING = `document.querySelectorAll('.calibre').length === ${CALIBRES.length} && [...document.images].every((i) => i.complete && i.naturalWidth > 0)`;
 const ready = (calibre) => `window.__horologium?.state.calibre === '${calibre}' && window.__horologium.state.switching === null && !document.getElementById('app').inert`;
+// A wheel turned over the middle of the page, as a visitor does it: `scrollTo` also moves a page that nobody can scroll.
+const wheel = async () => {
+  await js('scrollTo(0, 0)');
+  await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 200, y: 400, deltaX: 0, deltaY: 500 });
+  await pause(500);
+  return js('scrollY > 100');
+};
 const here = () => js(`location.pathname.slice(${FOLDER.length}) + location.search`);
 const shot = async (name) => {
   if (!process.env.SHOTS) return;
@@ -95,6 +102,8 @@ try {
   await shot('landing');
   check('LND-2', 'graphics contexts and canvases on the landing page', [null, 0], await js("[sessionStorage.getItem('opened'), document.querySelectorAll('canvas').length]"));
   check('LND-3', 'kilobytes of code on the landing page below 40', true, await js("performance.getEntriesByType('resource').filter((r) => r.name.endsWith('.js')).reduce((s, r) => s + r.decodedBodySize, 0) < 40000"));
+  check('LND-S', 'the wheel scrolls the landing page', true, await wheel());
+  await js('scrollTo(0, 0)');
   await js("document.querySelector(\"[data-value='movement']\").click()");
   await shot('landing-movement');
   for (const [width, height] of [[375, 812], [768, 1024], [1440, 900], [2200, 1200]]) {
@@ -115,6 +124,8 @@ try {
   check('LAB-2', 'in Italian, equal phase: the same position on both sides', ['it', 'phase', true], await js("[document.documentElement.lang, __lab.mode, __lab.positions[0] === __lab.positions[1]]"));
   await js('__lab.restart()');
   check('LAB-3', 'a step pauses, changes a phase and says which side', [false, true, true], await js("(() => { const a = __lab.phases; const c = __lab.step(); return [__lab.playing, c.length > 0 && a.every((p, i) => (p !== __lab.phases[i]) === c.includes(i)), document.querySelector('.stepped').textContent.length > 0]; })()"));
+  check('LAB-S', 'the wheel scrolls the lab, over the pictures too', true, await wheel());
+  await js('scrollTo(0, 0)');
   await js("__lab.setMode('time'); __lab.setPhase(0.5)");
   check('LAB-4', 'equal time: each side states its frequency, and the positions differ exactly when the frequencies do', [2, true], await js(`(() => {
     const hz = [...document.querySelectorAll('.caption')].map((c) => /([\\d.,]+) Hz/.exec(c.textContent)?.[1]).filter(Boolean);
